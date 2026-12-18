@@ -1,9 +1,10 @@
-export type PageKey = "dashboard" | "transactions" | "invoices" | "findings" | "audit";
+export type PageKey = "dashboard" | "transactions" | "invoices" | "vendors" | "findings" | "audit";
 
 const PAGES: { key: PageKey; label: string; roles: string[] }[] = [
   { key: "dashboard", label: "Dashboard", roles: ["Admin", "Compliance Officer", "Auditor", "Executive"] },
   { key: "transactions", label: "Transactions", roles: ["Admin", "Compliance Officer", "Auditor", "Finance Staff"] },
   { key: "invoices", label: "Invoices", roles: ["Admin", "Compliance Officer", "Auditor", "Finance Staff"] },
+  { key: "vendors", label: "Vendors", roles: ["Admin", "Compliance Officer", "Auditor", "Finance Staff"] },
   { key: "findings", label: "Findings", roles: ["Admin", "Compliance Officer", "Auditor", "Finance Staff"] },
   { key: "audit", label: "Audit Log", roles: ["Admin", "Compliance Officer", "Auditor"] },
 ];

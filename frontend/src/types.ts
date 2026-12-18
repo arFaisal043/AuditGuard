@@ -12,7 +12,11 @@ export interface InvoiceItem {
   id: number; invoice_number: string; vendor_id: number; invoice_date: string; subtotal: string;
   vat_amount: string; tds_amount: string; total_amount: string; currency: string;
 }
-export interface Vendor { id: number; name: string; is_approved: boolean; tax_id_masked?: string | null }
+export interface Vendor {
+  id: number; name: string; is_approved: boolean; tax_id_masked?: string | null;
+  vat_reg_no_masked?: string | null; bank_account_masked?: string | null;
+}
+export interface ScanResult { transactions_scanned: number; invoices_scanned: number; findings_created: number }
 export interface Citation { doc_id: string; clause: string; excerpt: string }
 export interface FindingItem {
   id: number; severity: string; category: string; status: string; explanation: string; source: string;

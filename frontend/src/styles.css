@@ -21,3 +21,17 @@ input, select, textarea { padding:8px; border:1px solid var(--line); border-radi
 .badge { padding:2px 8px; border-radius:999px; font-size:12px; background:#e2e8f0; }
 .sev-Critical { background:#fecaca; } .sev-High { background:#fed7aa; } .sev-Medium { background:#fef08a; } .sev-Low { background:#bbf7d0; }
 code { font-size:12px; word-break:break-all; }
+
+/* Homepage (3D) */
+.home { position:fixed; inset:0; overflow:hidden; background: radial-gradient(ellipse at 50% 35%, #12306b 0%, #0b1220 60%, #060a14 100%); }
+.home-canvas { position:absolute; inset:0; }
+.home-canvas canvas { display:block; width:100%; height:100%; }
+.home-fallback { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#e2e8f0; padding:24px; }
+.home-fallback h1 { font-size:clamp(40px,9vw,88px); margin:0; }
+.home-fallback p { color:#93c5fd; font-size:clamp(14px,2.4vw,22px); margin:8px 0 0; }
+.home-canvas.webgl-ready .home-fallback { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); padding:0; } /* sr-only when 3D is shown */
+.home-btn { background:linear-gradient(135deg,#2563eb,#7c3aed); color:#fff; border:0; padding:12px 28px; border-radius:999px; font:inherit; font-weight:600; cursor:pointer; box-shadow:0 8px 30px rgba(37,99,235,.45); transition:transform .15s ease, box-shadow .15s ease; }
+.home-btn:hover { transform:translateY(-2px); box-shadow:0 12px 36px rgba(124,58,237,.5); }
+.home-btn:focus-visible { outline:3px solid #93c5fd; outline-offset:3px; }
+.home-signin { position:absolute; top:max(20px, env(safe-area-inset-top)); right:max(20px, env(safe-area-inset-right)); padding:10px 22px; z-index:2; }
+button.link { background:none; border:0; color:var(--brand); cursor:pointer; padding:0; font:inherit; text-align:left; }

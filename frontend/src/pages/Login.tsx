@@ -2,7 +2,7 @@ import { FormEvent, useState } from "react";
 import { login } from "../api";
 import type { Session } from "../types";
 
-export default function Login({ onSuccess }: { onSuccess: (s: Session) => void }) {
+export default function Login({ onSuccess, onBack }: { onSuccess: (s: Session) => void; onBack?: () => void }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -18,6 +18,7 @@ export default function Login({ onSuccess }: { onSuccess: (s: Session) => void }
 
   return (
     <form className="form card" onSubmit={submit}>
+      {onBack && <button type="button" className="link" onClick={onBack}>← Back to home</button>}
       <h2>Sign in</h2>
       <input type="email" placeholder="Email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />
       <input type="password" placeholder="Password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
