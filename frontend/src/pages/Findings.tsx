@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { apiRequest } from "../api";
 import { useFetch } from "../hooks";
-import type { FindingItem } from "../types";
+import type { FindingItem, ScanResult } from "../types";
 
 // Mirrors the backend state machine (FR-WF-02)
 const NEXT: Record<string, string[]> = {
@@ -15,6 +15,21 @@ export default function Findings({ role }: { role: string }) {
     () => apiRequest<FindingItem[]>(`/findings/?limit=200${status ? `&status_=${encodeURIComponent(status)}` : ""}`), [status]);
   const [actionError, setActionError] = useState<string | null>(null);
   const isReviewer = role === "Admin" || role === "Compliance Officer";
+  const today = new Date().toISOString().slice(0, 10);
+  const [dateFrom, setDateFrom] = useState(`${today.slice(0, 4)}-01-01`);
+  const [dateTo, setDateTo] = useState(today);
+  const [scanning, setScanning] = useState(false);
+  const [scanMsg, setScanMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const runScan = async () => {
+    setScanning(true); setScanMsg(null);
+    try {
+      const r = await apiRequest<ScanResult>("/scans/", { method: "POST", body: JSON.stringify({ date_from: dateFrom, date_to: dateTo }) });
+      setScanMsg({ ok: true, text: `Scanned ${r.transactions_scanned} transactions and ${r.invoices_scanned} invoices · ${r.findings_created} new findings` });
+      reload();
+    } catch (e) { setScanMsg({ ok: false, text: (e as Error).message }); }
+    finally { setScanning(false); }
+  };
 
   const patch = async (id: number, body: object) => {
     setActionError(null);
@@ -35,6 +50,18 @@ export default function Findings({ role }: { role: string }) {
   };
 
   return (
+    <>
+    {isReviewer && (
+      <div className="card">
+        <h3>Run compliance scan</h3>
+        <div className="row">
+          <label>From <input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} /></label>
+          <label>To <input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} /></label>
+          <button className="primary" onClick={runScan} disabled={scanning || !dateFrom || !dateTo}>{scanning ? "Scanning…" : "Run scan"}</button>
+        </div>
+        {scanMsg && <p className={scanMsg.ok ? "ok" : "err"}>{scanMsg.text}</p>}
+      </div>
+    )}
     <div className="card">
       <div className="row"><h3 style={{ flex: 1 }}>Findings</h3>
         <select value={status} onChange={(e) => setStatus(e.target.value)}>
@@ -64,5 +91,6 @@ export default function Findings({ role }: { role: string }) {
         </table>
       )}
     </div>
+    </>
   );
 }
