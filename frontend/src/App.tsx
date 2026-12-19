@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from "react";
 import { getSession, setSession } from "./api";
-import Navbar, { PageKey, pagesFor } from "./components/Navbar";
+import Navbar, { PageKey, pageMeta, pagesFor } from "./components/Navbar";
 import AuditLogs from "./pages/AuditLogs";
 import Dashboard from "./pages/Dashboard";
 import Findings from "./pages/Findings";
@@ -30,7 +30,8 @@ export default function App() {
   return (
     <>
       <Navbar activePage={active} onSelectPage={setPage} role={session.role} email={session.email} onLogout={logout} />
-      <main>
+      <main key={active}>
+        <div className="page-head"><h2>{pageMeta(active)?.label}</h2><p>{pageMeta(active)?.subtitle}</p></div>
         {active === "dashboard" && <Dashboard />}
         {active === "transactions" && <Transactions role={session.role} />}
         {active === "invoices" && <Invoices />}

@@ -5,12 +5,17 @@ import type { DashboardSummary } from "../types";
 const Stat = ({ label, value }: { label: string; value: string | number }) => (
   <div className="card stat"><b>{value}</b><span>{label}</span></div>
 );
-const Breakdown = ({ title, data }: { title: string; data: Record<string, number> }) => (
-  <div className="card"><h4>{title}</h4>
-    {Object.keys(data).length === 0 ? <p className="muted">No data</p> :
-      <table><tbody>{Object.entries(data).map(([k, v]) => <tr key={k}><td>{k}</td><td>{v}</td></tr>)}</tbody></table>}
-  </div>
-);
+const Breakdown = ({ title, data }: { title: string; data: Record<string, number> }) => {
+  const max = Math.max(1, ...Object.values(data));
+  return (
+    <div className="card"><h4>{title}</h4>
+      {Object.keys(data).length === 0 ? <p className="muted">No data</p> :
+        <table><tbody>{Object.entries(data).map(([k, v]) => (
+          <tr key={k}><td>{k}</td><td className="bar-cell"><div className="bar"><i style={{ width: `${(v / max) * 100}%` }} /></div></td><td>{v}</td></tr>
+        ))}</tbody></table>}
+    </div>
+  );
+};
 
 export default function Dashboard() {
   const { data, error, loading } = useFetch(() => apiRequest<DashboardSummary>("/dashboard/summary"));
